@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results | Typhoid Diagnosis System</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/icons/icon.jpg">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-title">
+                <img src="/icons/icon.jpg" alt="Medical Logo" class="medical-logo">
+                <h1>Typhoid Diagnosis Support System</h1>
+            </div>
+            <nav>
+                <a href="/dashboard" class="btn">Dashboard</a>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="results-container medical-results-bg">
+            <h2 class="results-title"><span class="dashboard-icon">&#128300;</span> Diagnosis and Test Results</h2>
+            
+            <div class="results-tabs">
+                <button class="tab-btn active" id="tests-tab"><span class="dashboard-icon">&#128202;</span> Test Results</button>
+                <button class="tab-btn" id="diagnosis-tab"><span class="dashboard-icon">&#128137;</span> Diagnosis</button>
+            </div>
+
+            <div class="results-content">
+                <!-- Test Results Section -->
+                <div id="tests-section" class="results-section active">
+                    <div class="search-filter">
+                        <input type="text" id="test-search" placeholder="Search tests...">
+                        <select id="test-filter">
+                            <option value="all">All Tests</option>
+                            <option value="widal">Widal Tests</option>
+                            <option value="blood_culture">Blood Culture</option>
+                            <option value="stool_test">Stool Tests</option>
+                            <option value="urine_test">Urine Tests</option>
+                        </select>
+                    </div>
+
+                    <div class="results-table-card">
+                        <table id="test-results-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Test Name</th>
+                                    <th>Type</th>
+                                    <th>Result</th>
+                                    <th>Interpretation</th>
+                                    <th>Conducted By</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Filled by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Diagnosis Section -->
+                <div id="diagnosis-section" class="results-section">
+                    <div id="diagnosis-details">
+                        <div class="diagnosis-card">
+                            <h3><span class="dashboard-icon">&#128137;</span> No diagnosis available</h3>
+                            <p>You don't have any diagnosis records yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/results.js"></script>
+</body>
+</html>

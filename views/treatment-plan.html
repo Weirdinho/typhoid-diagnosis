@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Treatment Plan</title>
+  <link rel="stylesheet" href="/css/treatment-plan.css" />
+  <link rel="icon" href="/icons/icon.jpg">
+</head>
+<body>
+    <header>
+        <div class="container">
+          <div class="logo-title">
+            <img src="/icons/icon.jpg" alt="Medical Logo" class="medical-logo">
+            <h1>Patient Records Management</h1>
+          </div>
+          <nav>
+            <a href="/dashboard" class="btn">Back to Dashboard</a>
+            <button id="logout-btn" class="btn btn-secondary">Logout</button>
+          </nav>
+        </div>
+      </header>
+  <div class="container">
+    <div class="treatment-plan-bg">
+      <h1 class="treatment-plan-title"><span class="dashboard-icon">&#128138;</span> Your Treatment Plan</h1>
+      <div id="treatment-tab" class="tab-pane">
+        <div class="section-actions"></div>
+        <div id="treatment-history">
+          <!-- Will be populated by JavaScript -->
+        </div>
+      </div>
+      <div class="doctor-notes-section">
+        <h2><span class="doctor-notes-icon">&#128300;</span> Doctor's Notes</h2>
+        <div id="doctor-notes">No additional notes.</div>
+      </div>
+    </div>
+  </div>
+  <script src="/js/treatment-plan.js"></script>
+</body>
+</html>

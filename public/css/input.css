@@ -1,0 +1,287 @@
+/* Medical Input Page Styles */
+:root {
+  --primary-color: #234567;
+  --secondary-color: #3baea0;
+  --accent-color: #f4b942;
+  --light-color: #f7f9fa;
+  --white-color: #ffffff;
+  --shadow: 0 4px 16px rgba(35, 69, 103, 0.08);
+}
+
+body {
+  background: linear-gradient(135deg, #f7f9fa 0%, #e3e8ee 100%);
+  color: #223046;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+header {
+  background-color: var(--white-color);
+  box-shadow: var(--shadow);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.medical-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(35, 69, 103, 0.10);
+  border: 2px solid var(--secondary-color);
+  background: #fff;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: linear-gradient(90deg, var(--primary-color) 60%, var(--secondary-color) 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 2px 12px rgba(35, 69, 103, 0.1);
+  transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.btn:hover {
+  background: linear-gradient(90deg, var(--primary-color) 60%, var(--accent-color) 100%);
+  box-shadow: 0 6px 24px rgba(35, 69, 103, 0.16);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+}
+
+.btn-secondary:hover {
+  background-color: #27ae60;
+}
+
+.input-container {
+  background: linear-gradient(120deg, #e3f6f5 0%, #f7f9fa 100%);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(59, 174, 160, 0.07);
+  padding: 32px 24px;
+  margin-top: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.input-container::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 30px;
+  width: 120px;
+  height: 120px;
+  background: url('data:image/svg+xml;utf8,<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg"><rect x="50" y="10" width="20" height="100" rx="10" fill="%233baea0"/><rect x="10" y="50" width="100" height="20" rx="10" fill="%233baea0"/></svg>') no-repeat center/contain;
+  opacity: 0.07;
+  z-index: 0;
+}
+
+.input-section {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(35, 69, 103, 0.08);
+  padding: 24px 18px 18px 18px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.input-section h2 {
+  color: var(--primary-color);
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.3rem;
+  margin-bottom: 18px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #d3dbe5;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #f7f9fa;
+  transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+  box-shadow: 0 1.5px 6px rgba(35, 69, 103, 0.04);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border: 1.5px solid var(--accent-color);
+  outline: none;
+  box-shadow: 0 2px 8px rgba(244, 185, 66, 0.08);
+  background: #fff;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.notes-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(35, 69, 103, 0.08);
+  padding: 18px 16px 12px 16px;
+  margin-bottom: 18px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.notes-card textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  resize: vertical;
+  overflow-y: auto;
+  border-radius: 8px;
+  background: #f7f9fa;
+}
+
+/* Custom Checkbox Styles */
+.custom-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.08rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.custom-checkbox-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.custom-checkbox {
+  opacity: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.custom-checkbox-indicator {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 2px solid var(--secondary-color);
+  background: #fff;
+  display: inline-block;
+  transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+  box-shadow: 0 1.5px 6px rgba(35, 69, 103, 0.04);
+  position: relative;
+}
+
+.custom-checkbox:checked + .custom-checkbox-indicator {
+  background: linear-gradient(120deg, var(--secondary-color) 60%, var(--primary-color) 100%);
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 8px rgba(59, 174, 160, 0.13);
+}
+
+.custom-checkbox-indicator::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 6px;
+  border-left: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  opacity: 0;
+  transform: scale(0.8) rotate(-45deg);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.custom-checkbox:checked + .custom-checkbox-indicator::after {
+  opacity: 1;
+  transform: scale(1) rotate(-45deg);
+}
+
+.custom-checkbox:focus + .custom-checkbox-indicator {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px rgba(244, 185, 66, 0.15);
+}
+
+.symptom-icon {
+  font-size: 1.3em;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.dashboard-icon {
+  font-size: 1.5rem;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 98%;
+    padding: 8px 0;
+  }
+  .input-container {
+    padding: 12px 2px;
+  }
+  .input-section {
+    padding: 10px 4px 8px 4px;
+  }
+}

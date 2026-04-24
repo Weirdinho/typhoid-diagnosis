@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typhoid Diagnosis Support System</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/icons/icon.jpg">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-title">
+                <img src="/icons/icon.jpg" alt="Medical Logo" class="medical-logo">
+                <h1>Typhoid Diagnosis Support System</h1>
+            </div>
+            <nav>
+                <a href="/auth" class="btn">Login</a>
+                <a href="/auth?register=true" class="btn btn-secondary">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero medical-hero">
+            <div class="hero-icon">
+                <!-- Medical cross SVG -->
+                <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="25" y="10" width="10" height="40" rx="5" fill="#3baea0"/>
+                  <rect x="10" y="25" width="40" height="10" rx="5" fill="#3baea0"/>
+                </svg>
+            </div>
+            <h2>Your Trusted Partner in Typhoid Care</h2>
+            <p class="hero-tagline">Empowering healthcare professionals and patients with accurate diagnosis, test management, and personalized treatment recommendations.</p>
+        </section>
+
+        <section class="features medical-features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <!-- Stethoscope SVG -->
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="28" cy="28" r="6" stroke="#234567" stroke-width="2"/>
+                        <path d="M28 22V10" stroke="#234567" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M8 10V18C8 24 18 24 18 18V10" stroke="#234567" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="8" cy="8" r="3" stroke="#3baea0" stroke-width="2"/>
+                        <circle cx="18" cy="8" r="3" stroke="#3baea0" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>Symptom Tracking</h3>
+                <p>Patients can easily report their symptoms with severity levels for accurate diagnosis.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <!-- Test tube SVG -->
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="14" y="6" width="8" height="20" rx="4" stroke="#234567" stroke-width="2"/>
+                        <rect x="16" y="26" width="4" height="6" rx="2" fill="#3baea0"/>
+                        <rect x="14" y="4" width="8" height="4" rx="2" fill="#3baea0"/>
+                    </svg>
+                </div>
+                <h3>Test Results</h3>
+                <p>Doctors can upload and interpret test results like Widal tests for typhoid detection.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <!-- Heartbeat SVG -->
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 20C6 13 18 6 18 20" stroke="#234567" stroke-width="2" fill="none"/>
+                        <path d="M18 20C18 6 30 13 30 20" stroke="#234567" stroke-width="2" fill="none"/>
+                        <polyline points="10,20 15,25 18,18 21,25 26,20" stroke="#3baea0" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+                <h3>Diagnosis Support</h3>
+                <p>Get diagnosis recommendations based on symptoms and test results.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Typhoid Diagnosis Support System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Records | Typhoid Diagnosis System</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="icon" href="/icons/icon.jpg">
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>Patient Records Management</h1>
+        <nav>
+          <a href="/dashboard" class="btn">Back to Dashboard</a>
+          <button id="logout-btn" class="btn btn-secondary">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="patient-records-container">
+        <!-- Patient Selection Section -->
+        <div class="patient-selection">
+          <h2>Select Patient</h2>
+          <div class="search-box">
+            <input
+              type="text"
+              id="patient-search"
+              placeholder="Search patients..."
+            />
+            <select id="patient-filter">
+              <option value="all">All Patients</option>
+              <option value="active">Active Cases</option>
+              <option value="recovered">Recovered</option>
+            </select>
+          </div>
+          <div id="patient-list" class="patient-list">
+            <!-- Will be populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Patient Details Section -->
+        <div class="patient-details">
+          <div class="patient-header">
+            <h2 id="patient-name">Select a patient</h2>
+            <div class="patient-meta">
+              <span id="patient-age-gender"></span>
+              <span id="patient-doctor"></span>
+            </div>
+          </div>
+
+          <!-- Tabs Navigation -->
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="symptoms">Symptoms</button>
+            <button class="tab-btn" data-tab="tests">Test Results</button>
+            <button class="tab-btn" data-tab="diagnosis">Diagnosis</button>
+            <button class="tab-btn" data-tab="treatment">Treatment</button>
+          </div>
+
+          <!-- Tab Content -->
+          <div class="tab-content">
+            <!-- Overview Tab -->
+            <div id="overview-tab" class="tab-pane active">
+              <div class="overview-grid">
+                <div class="overview-card">
+                  <h3>Recent Symptoms</h3>
+                  <div id="recent-symptoms"></div>
+                </div>
+                <div class="overview-card">
+                  <h3>Latest Test Results</h3>
+                  <div id="latest-tests"></div>
+                </div>
+                <div class="overview-card">
+                  <h3>Current Diagnosis</h3>
+                  <div id="current-diagnosis"></div>
+                </div>
+                <div class="overview-card">
+                  <h3>Treatment Plan</h3>
+                  <div id="treatment-plan"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Symptoms Tab -->
+            <div id="symptoms-tab" class="tab-pane">
+              <div class="section-actions">
+                <!-- <button id="add-symptom-btn" class="btn">
+                  Add New Symptom
+                </button> -->
+              </div>
+              <table id="symptoms-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Symptom</th>
+                    <th>Severity</th>
+                    <th>Duration</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Will be populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Tests Tab -->
+            <div id="tests-tab" class="tab-pane">
+              <div class="section-actions">
+                <!-- <button id="add-test-btn" class="btn">Add Test Result</button> -->
+              </div>
+              <table id="tests-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Test Name</th>
+                    <th>Type</th>
+                    <th>Result</th>
+                    <th>Interpretation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Will be populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Diagnosis Tab -->
+            <div id="diagnosis-tab" class="tab-pane">
+              <div class="section-actions">
+                <button id="add-diagnosis-btn" class="btn">
+                  Add Diagnosis
+                </button>
+              </div>
+              <div id="diagnosis-history">
+                <!-- Will be populated by JavaScript -->
+              </div>
+            </div>
+
+            <!-- Treatment Tab -->
+            <div id="treatment-tab" class="tab-pane">
+              <div class="section-actions">
+                <button id="add-treatment-btn" class="btn">
+                  Add Treatment
+                </button>
+              </div>
+              <div id="treatment-history">
+                <!-- Will be populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Symptom Modal -->
+      <div id="symptom-modal" class="modal">
+        <div class="modal-content">
+          <span class="close-btn">×</span>
+          <h2>Add New Symptoms</h2>
+          <form id="symptom-form">
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="fever-present" />
+                Fever
+              </label>
+              <div
+                id="fever-details"
+                class="symptom-details"
+                style="display: none"
+              >
+                <div class="form-group">
+                  <label for="fever-severity">Severity</label>
+                  <select id="fever-severity" class="form-control">
+                    <option value="mild">Mild</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="severe">Severe</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fever-duration">Duration (days)</label>
+                  <input
+                    type="number"
+                    id="fever-duration"
+                    min="1"
+                    class="form-control"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="headache-present" />
+                Headache
+              </label>
+              <div
+                id="headache-details"
+                class="symptom-details"
+                style="display: none"
+              >
+                <div class="form-group">
+                  <label for="headache-severity">Severity</label>
+                  <select id="headache-severity" class="form-control">
+                    <option value="mild">Mild</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="severe">Severe</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="stomach-ache-present" />
+                Stomach Ache
+              </label>
+              <div
+                id="stomach-ache-details"
+                class="symptom-details"
+                style="display: none"
+              >
+                <div class="form-group">
+                  <label for="stomach-ache-severity">Severity</label>
+                  <select id="stomach-ache-severity" class="form-control">
+                    <option value="mild">Mild</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="severe">Severe</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="weakness-present" />
+                Weakness
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="loss-appetite-present" />
+                Loss of Appetite
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="additional-notes">Additional Notes</label>
+              <textarea
+                id="additional-notes"
+                rows="3"
+                class="form-control"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancel-symptom"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn">Submit Symptoms</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Diagnosis Modal -->
+      <div id="diagnosis-modal" class="modal">
+        <div class="modal-content">
+          <span class="close-btn">×</span>
+          <h2>Add Diagnosis</h2>
+          <form id="diagnosis-form">
+            <div class="form-group">
+              <label for="diagnosis-type">Diagnosis Type</label>
+              <select id="diagnosis-type" class="form-control" required>
+                <option value="">Select diagnosis</option>
+                <option value="typhoid_fever">Typhoid Fever</option>
+                <option value="paratyphoid_fever">Paratyphoid Fever</option>
+                <option value="other_fever">Other Fever</option>
+                <option value="no_typhoid">No Typhoid</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="diagnosis-date">Diagnosis Date</label>
+              <input
+                type="date"
+                id="diagnosis-date"
+                class="form-control"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="diagnosis-summary">Clinical Summary</label>
+              <textarea
+                id="diagnosis-summary"
+                rows="4"
+                class="form-control"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="diagnosis-notes">Additional Notes</label>
+              <textarea
+                id="diagnosis-notes"
+                rows="2"
+                class="form-control"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancel-diagnosis"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn">Save Diagnosis</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Test Modal -->
+      <div id="test-modal" class="modal">
+        <div class="modal-content">
+          <span class="close-btn">×</span>
+          <h2>Add Test Result</h2>
+          <!-- Content will be added later -->
+        </div>
+      </div>
+
+      <!-- Treatment Modal -->
+      <div id="treatment-modal" class="modal">
+        <div class="modal-content">
+          <span class="close-btn">×</span>
+          <h2>Add Treatment Plan</h2>
+          <form id="treatment-form">
+            <div class="form-group">
+              <label for="medication">Medication</label>
+              <input
+                type="text"
+                id="medication"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="dosage">Dosage</label>
+              <input
+                type="text"
+                id="dosage"
+                class="form-control"
+                placeholder="e.g., 500 mg"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="frequency">Frequency</label>
+              <input
+                type="text"
+                id="frequency"
+                class="form-control"
+                placeholder="e.g., Twice daily"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="duration">Duration</label>
+              <input
+                type="text"
+                id="duration"
+                class="form-control"
+                placeholder="e.g., 7 days"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="treatment-notes">Additional Notes</label>
+              <textarea
+                id="treatment-notes"
+                rows="3"
+                class="form-control"
+              ></textarea>
+            </div>
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancel-treatment"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn">Save Treatment</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script src="/js/patient-record.js"></script>
+  </body>
+</html>

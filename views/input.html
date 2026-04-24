@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input | Typhoid Diagnosis System</title>
+    <link rel="stylesheet" href="/css/input.css">
+    <link rel="icon" href="/icons/icon.jpg">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-title">
+                <img src="/icons/icon.jpg" alt="Medical Logo" class="medical-logo">
+                <h1>Typhoid Diagnosis Support System</h1>
+            </div>
+            <nav>
+                <a href="/dashboard" class="btn">Dashboard</a>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="input-container medical-input-bg">
+            <!-- Patient Input Form -->
+            <div id="symptom-input" class="input-section">
+                <h2><span class="dashboard-icon">&#128137;</span> Report Symptoms</h2>
+                <form id="symptom-form">
+                    <div class="form-group">
+                        <label class="custom-checkbox-label">
+                            <span class="custom-checkbox-wrapper">
+                                <input type="checkbox" id="fever-present" class="custom-checkbox">
+                                <span class="custom-checkbox-indicator"></span>
+                            </span>
+                            <span class="symptom-icon">&#128293;</span> Fever
+                        </label>
+                        <div id="fever-details" style="display: none;">
+                            <div class="form-group">
+                                <label for="fever-severity">Severity</label>
+                                <select id="fever-severity">
+                                    <option value="mild">Mild</option>
+                                    <option value="moderate">Moderate</option>
+                                    <option value="severe">Severe</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="fever-duration">Duration (days)</label>
+                                <input type="number" id="fever-duration" min="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="custom-checkbox-label">
+                            <span class="custom-checkbox-wrapper">
+                                <input type="checkbox" id="headache-present" class="custom-checkbox">
+                                <span class="custom-checkbox-indicator"></span>
+                            </span>
+                            <span class="symptom-icon">&#129327;</span> Headache
+                        </label>
+                        <div id="headache-details" style="display: none;">
+                            <div class="form-group">
+                                <label for="headache-severity">Severity</label>
+                                <select id="headache-severity">
+                                    <option value="mild">Mild</option>
+                                    <option value="moderate">Moderate</option>
+                                    <option value="severe">Severe</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="custom-checkbox-label">
+                            <span class="custom-checkbox-wrapper">
+                                <input type="checkbox" id="stomach-ache-present" class="custom-checkbox">
+                                <span class="custom-checkbox-indicator"></span>
+                            </span>
+                            <span class="symptom-icon">&#129477;</span> Stomach Ache
+                        </label>
+                        <div id="stomach-ache-details" style="display: none;">
+                            <div class="form-group">
+                                <label for="stomach-ache-severity">Severity</label>
+                                <select id="stomach-ache-severity">
+                                    <option value="mild">Mild</option>
+                                    <option value="moderate">Moderate</option>
+                                    <option value="severe">Severe</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="custom-checkbox-label">
+                            <span class="custom-checkbox-wrapper">
+                                <input type="checkbox" id="weakness-present" class="custom-checkbox">
+                                <span class="custom-checkbox-indicator"></span>
+                            </span>
+                            <span class="symptom-icon">&#129301;</span> Weakness
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="custom-checkbox-label">
+                            <span class="custom-checkbox-wrapper">
+                                <input type="checkbox" id="loss-appetite-present" class="custom-checkbox">
+                                <span class="custom-checkbox-indicator"></span>
+                            </span>
+                            <span class="symptom-icon">&#129367;</span> Loss of Appetite
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="custom-checkbox-label">
+                            <span class="custom-checkbox-wrapper">
+                                <input type="checkbox" id="nausea-present" class="custom-checkbox">
+                                <span class="custom-checkbox-indicator"></span>
+                            </span>
+                            <span class="symptom-icon">&#129314;</span> Nausea
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="custom-checkbox-label">
+                            <span class="custom-checkbox-wrapper">
+                                <input type="checkbox" id="vomiting-present" class="custom-checkbox">
+                                <span class="custom-checkbox-indicator"></span>
+                            </span>
+                            <span class="symptom-icon">&#129326;</span> Vomiting
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="custom-checkbox-label">
+                            <span class="custom-checkbox-wrapper">
+                                <input type="checkbox" id="diarrhea-present" class="custom-checkbox">
+                                <span class="custom-checkbox-indicator"></span>
+                            </span>
+                            <span class="symptom-icon">&#128701;</span> Diarrhea
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="custom-checkbox-label">
+                            <span class="custom-checkbox-wrapper">
+                                <input type="checkbox" id="constipation-present" class="custom-checkbox">
+                                <span class="custom-checkbox-indicator"></span>
+                            </span>
+                            <span class="symptom-icon">&#128701;</span> Constipation
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="custom-checkbox-label">
+                            <span class="custom-checkbox-wrapper">
+                                <input type="checkbox" id="rash-present" class="custom-checkbox">
+                                <span class="custom-checkbox-indicator"></span>
+                            </span>
+                            <span class="symptom-icon">&#129298;</span> Rash
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="custom-checkbox-label">
+                            <span class="custom-checkbox-wrapper">
+                                <input type="checkbox" id="cough-present" class="custom-checkbox">
+                                <span class="custom-checkbox-indicator"></span>
+                            </span>
+                            <span class="symptom-icon">&#128483;</span> Cough
+                        </label>
+                    </div>
+
+                    <div class="form-group notes-card">
+                        <label for="additional-notes">Additional Notes</label>
+                        <textarea id="additional-notes" rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Submit Symptoms</button>
+                </form>
+            </div>
+
+            <!-- Doctor Input Form -->
+            <div id="test-input" class="input-section" style="display: none;">
+                <h2><span class="dashboard-icon">&#128300;</span> Input Test Results</h2>
+                <form id="test-form">
+                    <div class="form-group">
+                        <label for="test-patient">Patient</label>
+                        <select id="test-patient" required>
+                            <option value="">Select Patient</option>
+                            <!-- Filled by JavaScript -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="test-type">Test Type</label>
+                        <select id="test-type" required>
+                            <option value="">Select Test Type</option>
+                            <option value="widal">Widal Test</option>
+                            <option value="blood_culture">Blood Culture</option>
+                            <option value="stool_test">Stool Test</option>
+                            <option value="urine_test">Urine Test</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="test-name">Test Name</label>
+                        <input type="text" id="test-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="test-result">Result</label>
+                        <textarea id="test-result" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="test-interpretation">Interpretation</label>
+                        <select id="test-interpretation" required>
+                            <option value="">Select Interpretation</option>
+                            <option value="positive">Positive</option>
+                            <option value="negative">Negative</option>
+                            <option value="inconclusive">Inconclusive</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="test-notes">Notes</label>
+                        <textarea id="test-notes" rows="2"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Submit Test Results</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/input.js"></script>
+</body>
+</html>

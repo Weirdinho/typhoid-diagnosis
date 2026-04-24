@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Diagnosis | Typhoid Diagnosis System</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/icons/icon.jpg">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-title">
+                <img src="/icons/icon.jpg" alt="Medical Logo" class="medical-logo">
+                <h1>Patient Diagnosis</h1>
+            </div>
+            <nav>
+                <a href="/dashboard" class="btn">Back to Dashboard</a>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="diagnosis-container medical-diagnosis-bg">
+            <!-- Patient Selection Section -->
+            <div class="patient-selection">
+                <h2><span class="dashboard-icon">&#128100;</span> Select Patient</h2>
+                <div class="search-box">
+                    <input type="text" id="patient-search" placeholder="Search patients...">
+                </div>
+                <div id="patient-list" class="patient-list">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Diagnosis Section -->
+            <div class="diagnosis-content">
+                <div class="patient-header">
+                    <h2 id="patient-name">Select a patient</h2>
+                    <div class="patient-meta">
+                        <span id="patient-age-gender"></span>
+                        <span id="patient-status"></span>
+                    </div>
+                </div>
+
+                <!-- Diagnosis Form -->
+                <form id="diagnosis-form">
+                    <input type="hidden" id="patient-id">
+                    
+                    <div class="form-section">
+                        <h3><span class="dashboard-icon">&#128137;</span> Diagnosis</h3>
+                        <div class="form-group">
+                            <label for="diagnosis-type">Diagnosis Type</label>
+                            <select id="diagnosis-type" required>
+                                <option value="">Select diagnosis</option>
+                                <option value="confirmed_typhoid">Confirmed Typhoid</option>
+                                <option value="suspected_typhoid">Suspected Typhoid</option>
+                                <option value="not_typhoid">Not Typhoid</option>
+                                <option value="inconclusive">Inconclusive</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="diagnosis-summary">Clinical Summary</label>
+                            <textarea id="diagnosis-summary" rows="4" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Treatment Plan Section -->
+                    <div class="form-section">
+                        <h3><span class="dashboard-icon">&#128138;</span> Treatment Plan</h3>
+                        <div id="treatment-items">
+                            <!-- Treatment items will be added here -->
+                        </div>
+                        <button type="button" id="add-treatment-btn" class="btn btn-small">+ Add Medication</button>
+                    </div>
+
+                    <!-- Follow-up Section -->
+                    <div class="form-section">
+                        <h3><span class="dashboard-icon">&#128197;</span> Follow-up</h3>
+                        <div class="form-group">
+                            <label for="follow-up-date">Follow-up Date</label>
+                            <input type="date" id="follow-up-date">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="recommendations">Recommendations</label>
+                            <textarea id="recommendations" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Submit Diagnosis</button>
+                        <button type="button" id="save-draft-btn" class="btn btn-secondary">Save Draft</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Treatment Item Template (hidden) -->
+    <template id="treatment-template">
+        <div class="treatment-item">
+            <div class="treatment-fields">
+                <div class="form-group">
+                    <label>Medication</label>
+                    <input type="text" class="medication" required>
+                </div>
+                <div class="form-group">
+                    <label>Dosage</label>
+                    <input type="text" class="dosage" required>
+                </div>
+                <div class="form-group">
+                    <label>Frequency</label>
+                    <input type="text" class="frequency" required>
+                </div>
+                <div class="form-group">
+                    <label>Duration</label>
+                    <input type="text" class="duration" required>
+                </div>
+            </div>
+            <button type="button" class="btn btn-small btn-danger remove-treatment">Remove</button>
+        </div>
+    </template>
+
+    <script src="/js/diagnosis.js"></script>
+</body>
+</html>

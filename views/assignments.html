@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient-Doctor Assignment</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/icons/icon.jpg">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Patient-Doctor Assignment</h1>
+            <nav>
+                <a href="/dashboard" class="btn">Dashboard</a>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="assignment-container">
+            <h2>Assign Patient to Doctor</h2>
+            
+            <div class="assignment-form">
+                <div class="form-group">
+                    <label for="patient-select">Select Patient</label>
+                    <select id="patient-select" required>
+                        <option value="">Loading patients...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="doctor-select">Select Doctor</label>
+                    <select id="doctor-select" required>
+                        <option value="">Loading doctors...</option>
+                    </select>
+                </div>
+                
+                <button id="assign-btn" class="btn">Assign</button>
+            </div>
+            
+            <div class="assignment-results">
+                <h3>Current Assignments</h3>
+                <div id="assignments-list">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/assignment.js"></script>
+</body>
+</html>
